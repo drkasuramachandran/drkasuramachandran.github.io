@@ -77,6 +77,7 @@
     letter-spacing:0.01em; transition:color .2s ease;
   }
   .navlinks a:hover{color:var(--fiber);}
+  .navlinks a:focus-visible,.btn:focus-visible,.medical-project:focus-visible{outline:2px solid var(--fiber);outline-offset:4px;}
   .nav-toggle{display:none; background:none; border:0; color:var(--paper); font-size:1.4rem; cursor:pointer;}
   @media (max-width:760px){
     .navlinks{
@@ -311,6 +312,164 @@
 
   .reveal{ opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease;}
   .reveal.in{ opacity:1; transform:none;}
+
+  /* ---------- Medical Physics: teaching, training & technology ---------- */
+  .medical-section{
+    position:relative;
+    overflow:hidden;
+    background:
+      radial-gradient(ellipse at 92% 8%, rgba(167,139,250,.10), transparent 34%),
+      radial-gradient(ellipse at 4% 88%, rgba(94,234,212,.08), transparent 32%),
+      var(--ink-2);
+  }
+  .medical-intro{
+    display:grid;
+    grid-template-columns:1.15fr .85fr;
+    gap:34px;
+    align-items:stretch;
+    margin-bottom:34px;
+  }
+  @media(max-width:800px){.medical-intro{grid-template-columns:1fr;}}
+  .medical-statement{
+    border:1px solid var(--line-strong);
+    background:rgba(7,26,20,.62);
+    padding:28px;
+    border-radius:4px;
+  }
+  .medical-statement p{color:var(--paper-dim);margin:0;font-size:1rem;}
+  .medical-statement p + p{margin-top:14px;}
+  .medical-callout{
+    border:1px solid rgba(94,234,212,.24);
+    background:linear-gradient(145deg,rgba(94,234,212,.09),rgba(167,139,250,.08));
+    padding:28px;
+    border-radius:4px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+  }
+  .medical-callout .mono{
+    color:var(--fiber);
+    font-size:.72rem;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+  }
+  .medical-callout strong{
+    display:block;
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    font-size:1.45rem;
+    line-height:1.25;
+    margin-top:10px;
+  }
+  .medical-subhead{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin:34px 0 16px;
+    color:var(--paper);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.78rem;
+    letter-spacing:.09em;
+    text-transform:uppercase;
+  }
+  .medical-subhead:after{content:"";height:1px;flex:1;background:var(--line-strong);}
+  .medical-teaching-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+  }
+  @media(max-width:600px){.medical-teaching-grid{grid-template-columns:1fr;}}
+  .medical-topic{
+    display:flex;
+    align-items:flex-start;
+    gap:14px;
+    padding:18px 20px;
+    border:1px solid var(--line);
+    background:rgba(7,26,20,.58);
+    border-radius:3px;
+    transition:transform .22s ease,border-color .22s ease,background .22s ease;
+  }
+  .medical-topic:hover{
+    transform:translateY(-3px);
+    border-color:rgba(94,234,212,.45);
+    background:rgba(20,51,41,.72);
+  }
+  .medical-topic .topic-index{
+    color:var(--violet);
+    font: .72rem 'IBM Plex Mono',monospace;
+    padding-top:3px;
+  }
+  .medical-topic strong{font-size:.96rem;font-weight:500;color:var(--paper);}
+  .medical-project-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+  }
+  @media(max-width:900px){.medical-project-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:600px){.medical-project-grid{grid-template-columns:1fr;}}
+  .medical-project{
+    position:relative;
+    min-height:218px;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    padding:24px;
+    border:1px solid var(--line-strong);
+    border-radius:4px;
+    background:linear-gradient(155deg,rgba(20,51,41,.76),rgba(7,26,20,.92) 72%);
+    text-decoration:none;
+    overflow:hidden;
+    transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease;
+  }
+  .medical-project:before{
+    content:"";
+    position:absolute;
+    width:130px;height:130px;
+    right:-52px;top:-58px;
+    border:1px solid rgba(94,234,212,.17);
+    border-radius:50%;
+    box-shadow:0 0 0 14px rgba(94,234,212,.025),0 0 0 29px rgba(167,139,250,.025);
+    pointer-events:none;
+  }
+  .medical-project:hover{
+    transform:translateY(-5px);
+    border-color:rgba(94,234,212,.55);
+    box-shadow:0 14px 34px rgba(0,0,0,.22);
+  }
+  .medical-project .project-number{
+    font: .7rem 'IBM Plex Mono',monospace;
+    color:var(--violet);
+    letter-spacing:.08em;
+  }
+  .medical-project h3{
+    font-size:1.18rem;
+    line-height:1.25;
+    margin-top:18px;
+    max-width:22ch;
+  }
+  .medical-project p{
+    color:var(--paper-dim);
+    font-size:.88rem;
+    margin:10px 0 20px;
+    max-width:34ch;
+  }
+  .medical-project .project-link{
+    margin-top:auto;
+    color:var(--fiber);
+    font: .75rem 'IBM Plex Mono',monospace;
+    letter-spacing:.02em;
+  }
+  .medical-project .project-link span{display:inline-block;transition:transform .2s ease;}
+  .medical-project:hover .project-link span{transform:translateX(5px);}
+  .medical-note{
+    margin-top:18px;
+    color:var(--paper-dimmer);
+    font-size:.8rem;
+  }
+  @media(prefers-reduced-motion:reduce){
+    .medical-topic,.medical-project,.medical-project .project-link span{transition:none;}
+  }
+
 </style>
 </head>
 <body>
@@ -330,6 +489,7 @@
       <li><a href="#career">Experience</a></li>
       <li><a href="#publications">Publications</a></li>
       <li><a href="#recognition">Recognition</a></li>
+      <li><a href="#medical-physics">Medical Physics</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
@@ -420,6 +580,7 @@
         <p class="hero-lede">Fourteen years of experience in optical and photonic system development, spanning interferometers, light-sheet microscopy, Raman spectroscopy, and OCT. I work across modelling, system design, fabrication, experimental validation, and publication, with a current focus on biomedical optics and OCT research at ERBA Global Institute of Medical Technology (EGIMT).</p>
         <div class="hero-ctas">
           <a class="btn btn-primary" href="#publications">View Publications</a>
+          <!-- Upload your latest PDF to this repository using this exact filename, or update the href below. -->
           <a class="btn btn-ghost" href="Ramachandran_Kasu_CV.pdf" download>Download CV</a>
           <a class="btn btn-ghost" href="#contact">Get in Touch</a>
         </div>
@@ -504,6 +665,78 @@
       </div>
     </div>
   </section>
+
+  <!-- MEDICAL PHYSICS TEACHING, TRAINING & TECHNOLOGY DEVELOPMENT -->
+  <section id="medical-physics" class="medical-section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Medical Physics · Education · Technology</span>
+        <h2>Medical Physics Teaching, Training &amp; Technology Development</h2>
+        <p>Connecting medical physics education with biomedical photonics, healthcare instrumentation, and digital learning environments.</p>
+      </div>
+
+      <div class="medical-intro reveal">
+        <div class="medical-statement">
+          <p>Teaching experience in medical physics and interdisciplinary subject areas, with an emphasis on the physical principles and technologies that support healthcare and medical applications.</p>
+          <p>The associated digital platforms and technical applications provide dedicated spaces for learning, exploration, and project-based engagement across medical technology.</p>
+        </div>
+        <div class="medical-callout">
+          <span class="mono">Education meets application</span>
+          <strong>From radiation and instrumentation to biomedical imaging and connected medical devices.</strong>
+        </div>
+      </div>
+
+      <div class="medical-subhead">Teaching and Academic Experience</div>
+      <div class="medical-teaching-grid reveal">
+        <div class="medical-topic"><span class="topic-index">01</span><strong>Non-Ionizing Radiation in Medicine</strong></div>
+        <div class="medical-topic"><span class="topic-index">02</span><strong>Biomedical Photonics and Optical Technologies in Healthcare</strong></div>
+        <div class="medical-topic"><span class="topic-index">03</span><strong>Medical Equipment and Instrumentation</strong></div>
+        <div class="medical-topic"><span class="topic-index">04</span><strong>Applied Mechanics for Prosthetics and Orthotics students</strong></div>
+      </div>
+
+      <div class="medical-subhead">Digital Educational Platforms, Research Projects &amp; Technical Applications</div>
+      <div class="medical-project-grid reveal">
+        <a class="medical-project" href="https://telemetry.drkasuramachandran.com/" target="_blank" rel="noopener">
+          <span class="project-number">PLATFORM / 01</span>
+          <h3>Wireless Telemetry-Enabled Medical Devices</h3>
+          <p>Digital platform focused on wireless telemetry-enabled medical devices.</p>
+          <span class="project-link">Explore platform <span>→</span></span>
+        </a>
+        <a class="medical-project" href="https://nir.drkasuramachandran.com/" target="_blank" rel="noopener">
+          <span class="project-number">EDUCATION / 02</span>
+          <h3>Non-Ionizing Radiation in Medicine</h3>
+          <p>Educational platform for non-ionizing radiation in medical applications.</p>
+          <span class="project-link">Explore platform <span>→</span></span>
+        </a>
+        <a class="medical-project" href="https://vboi.drkasuramachandran.com/" target="_blank" rel="noopener">
+          <span class="project-number">INSTRUMENTATION / 03</span>
+          <h3>Optical Instrumentation for Biomedical Imaging</h3>
+          <p>Technical resource focused on optical instrumentation for biomedical imaging.</p>
+          <span class="project-link">Explore platform <span>→</span></span>
+        </a>
+        <a class="medical-project" href="https://skincancerimaging.drkasuramachandran.com/" target="_blank" rel="noopener">
+          <span class="project-number">RESEARCH / 04</span>
+          <h3>Biomedical Image Analysis Project</h3>
+          <p>Project platform for biomedical image analysis.</p>
+          <span class="project-link">Explore project <span>→</span></span>
+        </a>
+        <a class="medical-project" href="https://medphyslab.drkasuramachandran.com/" target="_blank" rel="noopener">
+          <span class="project-number">VIRTUAL LAB / 05</span>
+          <h3>Medical Physics Educational Laboratory</h3>
+          <p>Digital educational laboratory for medical physics learning.</p>
+          <span class="project-link">Explore laboratory <span>→</span></span>
+        </a>
+        <a class="medical-project" href="https://hospital.drkasuramachandran.com/" target="_blank" rel="noopener">
+          <span class="project-number">HEALTHCARE TECHNOLOGY / 06</span>
+          <h3>Hospital Equipment Intelligence</h3>
+          <p>Digital platform exploring hospital equipment and healthcare technology.</p>
+          <span class="project-link">Explore platform <span>→</span></span>
+        </a>
+      </div>
+      <p class="medical-note">Each project title links directly to its dedicated platform.</p>
+    </div>
+  </section>
+
 
   <!-- CAREER BEAM -->
   <section id="career">
@@ -853,6 +1086,7 @@
       </div>
     </div>
   </section>
+
 
   <!-- TEACHING & MENTORING -->
   <section id="teaching">
